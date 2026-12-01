@@ -1,0 +1,53 @@
+{
+  "name": "tomaskmet.com",
+  "description": "",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "^22.22.3 || >=24.15.0"
+  },
+  "scripts": {
+    "start": "node .output/server/index.mjs",
+    "build": "nuxt build",
+    "start-nuxt": "nuxt start",
+    "dev": "prettier --write . && npm run lint:eslint && nuxt dev --port 4200",
+    "prettier": "prettier --write .",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "npm run prettier && npm run lint:eslint ",
+    "lint:eslint": "eslint . --fix",
+    "lintfix": "eslint . --fix && prettier --write --list-different ."
+  },
+  "devDependencies": {
+    "@nuxt-modules/compression": "^0.1.0",
+    "@nuxt/eslint": "^1.17.0",
+    "@nuxtjs/sanity": "^2.5.0",
+    "@nuxtjs/style-resources": "^1.2.2",
+    "@pinia/nuxt": "^1.0.3",
+    "@portabletext/vue": "^2.0.1",
+    "@types/big.js": "^7.0.0",
+    "@types/three": "~0.178.1",
+    "@vercel/speed-insights": "^2.1.1",
+    "@vueuse/core": "^15.1.0",
+    "big.js": "^7.0.1",
+    "eslint": "^10.15.0",
+    "gsap": "3.15.1",
+    "nuxt": "^4.7.0",
+    "pinia": "^4.1.0",
+    "prettier": "^3.10.1",
+    "sanity": "^6.25.0",
+    "sass-embedded": "^1.108.2",
+    "three": "~0.178.0",
+    "three-msdf-text-utils": "^1.5.0",
+    "typescript": "~6.0.3",
+    "viem": "^2.58.8",
+    "vite-plugin-compression": "^0.5.1",
+    "vite-plugin-glsl": "^1.6.4",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  },
+  "dependencies": {
+    "@canvas3/nuxt": "^0.1.74"
+  }
+}
