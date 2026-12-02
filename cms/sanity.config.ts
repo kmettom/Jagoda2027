@@ -47,7 +47,7 @@ function resolveHref(documentType?: string, slug?: string): string | undefined {
 // Main Sanity configuration
 export default defineConfig({
   name: 'default',
-  title: 'Canvas3 Sanity Template',
+  title: 'Jagoda Portfolio 2027',
 
   projectId,
   dataset,
