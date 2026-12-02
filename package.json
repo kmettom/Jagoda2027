@@ -1,6 +1,6 @@
 {
-  "name": "canvas3-sanity-template",
-  "description": "Canvas3 Sanity Template",
+  "name": "jagoda-portfolio-27",
+  "description": "Jagoda Kondratiuk portfolio based on Canvas3 Sanity Template",
   "scripts": {
     "dev": "npm-run-all --parallel dev:*",
     "dev:ui": "npm run dev --workspace=ui",
