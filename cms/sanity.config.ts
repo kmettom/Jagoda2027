@@ -36,6 +36,8 @@ function resolveHref(documentType?: string, slug?: string): string | undefined {
   switch (documentType) {
     case 'film':
       return slug ? `/films/${slug}` : undefined
+    case 'project':
+      return slug ? `/projects/${slug}` : undefined
     case 'page':
       return slug ? `/${slug}` : undefined
     default:
@@ -70,6 +72,10 @@ export default defineConfig({
             filter: `_type == "page" && slug.current == $slug || _id == $slug`,
           },
           {
+            route: '/projects/:slug',
+            filter: `_type == "project" && slug.current == $slug || _id == $slug`,
+          },
+          {
             route: '/films/:slug',
             filter: `_type == "film" && slug.current == $slug || _id == $slug`,
           },
@@ -92,6 +98,15 @@ export default defineConfig({
                   title: doc?.name || 'Untitled',
                   href: resolveHref('page', doc?.slug)!,
                 },
+              ],
+            }),
+          }),
+          project: defineLocations({
+            select: {title: 'title', slug: 'slug.current'},
+            resolve: (doc) => ({
+              locations: [
+                {title: doc?.title || 'Untitled', href: resolveHref('project', doc?.slug)!},
+                {title: 'Home', href: '/'},
               ],
             }),
           }),

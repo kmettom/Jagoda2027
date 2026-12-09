@@ -1,0 +1,312 @@
+{
+  "_id": "project-vondels",
+  "_type": "project",
+  "title": "Vondels",
+  "slug": {
+    "_type": "slug",
+    "current": "vondels"
+  },
+  "client": "Vondels",
+  "services": [
+    "UI/UX Redesign"
+  ],
+  "year": "2026",
+  "context": "GoodKarma Agency",
+  "shortDescription": "Vondels is an Amsterdam-based design brand creating handcrafted glass ornaments and holiday decorations, sold through retailers worldwide.\n\nI redesigned their e-commerce experience for both consumers and wholesale buyers, bringing three separate online stores into one clear structure, where wholesale buyers can order current stock and preorders in one place.",
+  "website": {
+    "label": "Visit website",
+    "url": "https://www.vondels.com"
+  },
+  "sections": [
+    {
+      "_type": "projectImagesBlock",
+      "_key": "k000001",
+      "layout": "three",
+      "images": []
+    },
+    {
+      "_type": "projectTextBlock",
+      "_key": "k000004",
+      "heading": "Challenge",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "k000003",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k000002",
+              "text": "Vondels was running three separate online stores. Wholesale buyers had to choose which store to enter each session, switching between preorders and current stock. This confused buyers and created constant technical work for the team. The goal was one platform with one ordering experience, where buyers can access both current stock and preorders without switching stores.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "column": "middle",
+      "showContents": true
+    },
+    {
+      "_type": "projectImagesBlock",
+      "_key": "k000005",
+      "layout": "wide",
+      "images": []
+    },
+    {
+      "_type": "projectTextBlock",
+      "_key": "k00000g",
+      "heading": "Research",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "k000007",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k000006",
+              "text": "We mapped the existing wholesale journey across the current-stock and preorder stores and reviewed how products, collections, availability and order types were organised. We looked for moments where buyers had to switch stores or could miss upcoming collections.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "k000009",
+          "style": "h3",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k000008",
+              "text": "What we learned",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "k00000b",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k00000a",
+              "text": "Wholesale buyers need product information that helps them decide quickly. Availability needs to be visible before a product is added to an order. Large seasonal collections need a clear hierarchy to be easy to browse.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "k00000d",
+          "style": "h3",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k00000c",
+              "text": "Target users",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "k00000f",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k00000e",
+              "text": "Wholesale buyers: retailers ordering current stock and preorders for their stores. Consumers: customers buying directly from the Vondels store.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "column": "middle",
+      "showContents": false
+    },
+    {
+      "_type": "projectImagesBlock",
+      "_key": "k00000h",
+      "layout": "three",
+      "images": []
+    },
+    {
+      "_type": "projectTextBlock",
+      "_key": "k00000o",
+      "heading": "Key decisions",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "k00000k",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k00000i",
+              "text": "One platform for consumers and wholesale buyers. ",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "k00000j",
+              "text": "Wholesale buyers had to switch stores to move between current stock and preorders, and could miss upcoming collections. The three stores were brought together into one platform serving both consumers and wholesale buyers. The client wanted direct orders and preorders kept separate, so I designed the structure to show both in one place while keeping their fulfilment separate.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "k00000n",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k00000l",
+              "text": "A clearer structure. ",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "k00000m",
+              "text": "Large seasonal collections were hard to browse, and the original sitemap split consumers and wholesale buyers into different ordering environments. I designed a new structure that brings both into one system, separating direct orders, preorders and supporting categories, so every customer can find the right collection faster.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "column": "right",
+      "showContents": false
+    },
+    {
+      "_type": "projectImagesBlock",
+      "_key": "k00000p",
+      "layout": "right",
+      "images": []
+    },
+    {
+      "_type": "projectTextBlock",
+      "_key": "k00000w",
+      "heading": "Design",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "k00000r",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k00000q",
+              "text": "I created three visual directions: structured and minimal, bold and expressive, and refined editorial. Each explored how to balance Vondels' playful product world with a clear ordering experience. The chosen direction combines clear layouts with an energetic visual character: a soft blush base, deep burgundy accents and bold product photography.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "k00000t",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k00000s",
+              "text": "Because buyers need to decide quickly, the typography has two roles. A display typeface adds personality to campaign moments, and a clean sans-serif keeps navigation, prices and product details easy to read.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "k00000v",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k00000u",
+              "text": "I designed a responsive component system (navigation, product cards, filters, product details and cart) shared across the consumer and wholesale journeys, so both audiences get a consistent experience.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "column": "middle",
+      "showContents": false
+    },
+    {
+      "_type": "projectImagesBlock",
+      "_key": "k00000x",
+      "layout": "wide",
+      "images": []
+    },
+    {
+      "_type": "projectTextBlock",
+      "_key": "k000014",
+      "heading": "Outcome",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "k00000z",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k00000y",
+              "text": "The redesign launched as one platform for both retail customers and wholesale accounts, replacing three separate stores.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "k000011",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k000010",
+              "text": "For wholesale buyers, the main source of friction is gone: they no longer choose a store before ordering, and preorder collections sit alongside current stock instead of in a separate environment. Product status is clear before an item goes into the order, which supports the quick, confident decisions buyers need when placing large seasonal orders.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "k000013",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "k000012",
+              "text": "For Vondels, a single platform reduces the technical work of running three stores and gives the team one structure to grow with each new collection. The shared component system also keeps design and development aligned as new pages and product groups are added.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "column": "middle",
+      "showContents": false
+    }
+  ],
+  "seoTitle": "Vondels e-commerce redesign – Jagoda Kondratiuk",
+  "seoDescription": "UI/UX redesign for Vondels: three online stores brought into one platform for consumers and wholesale buyers, with current stock and preorders in one place.",
+  "orderRank": "0|100000:"
+}

@@ -1,0 +1,499 @@
+// Global styles, loaded once for the whole site (see nuxt.config.ts "css").
+// Design tokens (colors, type, spacing) are the CSS variables in :root below.
+// Breakpoints and mixins come from common.scss, which is added automatically.
+
+//*************************
+// Common
+//*************************
+:root {
+  --light-color: #f5f5f5;
+  --dark-color: #363535;
+
+  // ---------------------------------------------------------------
+  // Design tokens — Figma "Portfolio 2026", Homepage frame (2086:36)
+  // Names follow the Figma variables: "Text/On Surface/Default" -> --text-on-surface-default
+  // ---------------------------------------------------------------
+
+  // Colors
+  --surface-page-default: #f9f9f9; // Surface/Page/Default
+  --surface-on-surface-default: #1c1c1c; // Surface/On Surface/Default (dark button)
+  --text-on-surface-default: #1c1c1c; // Text/On Surface/Default
+  --text-on-surface-default-reverse: #f9f9f9; // Text/On Surface/Default-Reverse
+  --text-on-surface-alt: #7e7e7e; // Text/On Surface/Alt (small caps labels)
+  --border-on-surface-default: #cccccc; // Border/On Surface/Default (lines + image placeholders)
+  --border-on-surface-alt: #1c1c1c; // Border/On Surface/Alt
+
+  // Spacing scale (Scale/2 … Scale/100)
+  --scale-2: 2px;
+  --scale-8: 8px;
+  --scale-12: 12px;
+  --scale-20: 20px;
+  --scale-40: 40px;
+  --scale-100: 100px;
+
+  // Typography
+  --font-family-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-paragraph-sm-size: 14px;
+  --text-caption-size: 12px;
+
+  // Button hover animation (see components/common/ArrowButton.vue)
+  --button-hover-duration: 350ms;
+  --button-hover-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --button-arrow-duration: 300ms; // arrow swap
+
+  // Line reveal animation (see composables/useLineReveal.ts)
+  --reveal-duration: 800ms;
+  --reveal-stagger: 90ms; // delay between lines
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  // Background grain (see components/common/GrainBackground.vue)
+  --grain-opacity: 0.08; // 0.06–0.10 reads as subtle
+  --grain-size: 200px; // size of one noise tile
+
+  // Fixed navigation (see components/home/SiteNav.vue)
+  --nav-height: 61px; // 20px + 21px text line + 20px
+  --nav-background: rgba(249, 249, 249, 0.35); // page colour, very light tint
+  --nav-blur: 12px;
+
+  // Layout
+  --page-max-width: 1440px;
+  --page-gutter: var(--scale-40);
+
+  @include respond-width($w-s) {
+    --page-gutter: var(--scale-20);
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  vertical-align: baseline;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  font-family: sans-serif;
+  //background-color: var(--dark-color);
+  //color: var(--light-color);
+  background-color: var(--light-color);
+  color: var(--dark-color);
+
+  //cursor: none;
+}
+
+//*************************
+//Normalization
+//*************************
+
+html {
+  * {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+// Usage:
+// @include respond-width($w-m-s) {
+
+//*************************
+//typography
+//*************************
+
+@font-face {
+  font-family: "PP Formula Black";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../../public/fonts/PPFormula-CondensedBlack.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PP Neue Montreal Book";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../public/fonts/ppneuemontreal-book.otf") format("truetype");
+}
+
+@font-face {
+  font-family: "PP Neue Montreal Bold";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../public/fonts/ppneuemontreal-bold.otf") format("truetype");
+}
+
+// ================================
+
+.body-l {
+  @include body-font;
+  font-size: 30px;
+  line-height: 120%;
+  @include respond-width($w-m-s) {
+    font-size: 22px;
+  }
+  @include respond-width($w-s) {
+    font-size: 18px;
+  }
+  @include respond-width($w-xs) {
+    font-size: 16px;
+  }
+}
+
+.body-m {
+  @include body-font;
+  font-size: 16px;
+  line-height: 137.5%;
+
+  @include respond-width($w-s) {
+    font-size: 14px;
+    line-height: 17px;
+  }
+}
+
+.body-xs {
+  @include body-font;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.heading-1 {
+  @include header-font;
+  font-size: 190px;
+  line-height: 100%;
+  @include respond-width($w-m-s) {
+    font-size: 175px;
+  }
+  @include respond-width($w-s) {
+    font-size: 140px;
+  }
+  @include respond-width($w-xs) {
+    font-size: 110px;
+  }
+  @include respond-width($w-xxs) {
+    font-size: 90px;
+  }
+}
+
+.heading-2 {
+  @include header-font;
+  font-size: 140px;
+  line-height: 100%;
+  @include respond-width($w-m-s) {
+    font-size: 145px;
+  }
+  @include respond-width($w-s) {
+    font-size: 120px;
+  }
+  @include respond-width($w-xs) {
+    font-size: 90px;
+  }
+  @include respond-width($w-xxs) {
+    font-size: 70px;
+  }
+}
+
+//*************************
+// animations
+//*************************
+
+.show-on-scroll {
+  //* {
+  //transition: ease opacity 0.5s;
+  //opacity: 0;
+  //}
+  //&.active {
+  //* {
+  //opacity: 1;
+  //}
+  //}
+}
+
+//*************************
+//layout
+//*************************
+
+.text-align-right {
+  text-align: right;
+}
+
+// Figma page: 1440 wide, 40px side margins (20px on mobile)
+.page-container {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+  box-sizing: border-box;
+}
+
+// Sections reached by a link ("/#about") stop just below the fixed nav
+section[id] {
+  scroll-margin-top: var(--nav-height);
+}
+
+//*************************
+// Text styles — Figma "Portfolio 2026"
+//*************************
+
+// Body/Paragraph SM/Regular — 14px, line-height 1.5
+.text-body-sm {
+  @include ui-font;
+  font-size: var(--text-paragraph-sm-size);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+// Body/Paragraph SM/Bold — 14px bold, line-height 1.5
+.text-body-sm-bold {
+  @include ui-font;
+  font-weight: 700;
+  font-size: var(--text-paragraph-sm-size);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+// Body/Caption/Regular — 12px, line-height 1
+.text-caption {
+  @include ui-font;
+  font-size: var(--text-caption-size);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+// Body/Caption/Regular CAPS — 12px uppercase, line-height 1.5, 5% tracking, grey
+.text-caption-caps {
+  @include ui-font;
+  font-size: var(--text-caption-size);
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-on-surface-alt);
+}
+
+//*************************
+// Hover animations: text roll + arrow swap
+// Used by components/common/RollText.vue and ArrowSwap.vue.
+// Put the class "hover-roll" on the link/button that should trigger them.
+// Timing: --button-hover-duration, --button-arrow-duration, --button-hover-ease
+//*************************
+
+// Breathing room so letters like "p" and "j" aren't cut off by the mask.
+// Added as padding and taken back with a negative margin: the size is unchanged.
+$roll-bleed: 3px;
+
+// Text roll: the label slides up and out, an identical copy slides in from below
+.roll {
+  display: block;
+  height: calc(1lh + #{2 * $roll-bleed}); // window exactly one line tall
+  overflow: hidden;
+  margin: (-$roll-bleed) 0;
+}
+
+.roll-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--button-hover-duration) var(--button-hover-ease);
+}
+
+.roll-line {
+  display: block;
+  padding: $roll-bleed 0;
+}
+
+// Arrow swap: the arrow flies out to the top right and fades, a second one
+// flies in from the bottom left and fades in. Clipped to its own 8×8 box.
+.swap {
+  position: relative;
+  display: block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.swap-icon {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform var(--button-arrow-duration) var(--button-hover-ease),
+    opacity var(--button-arrow-duration) var(--button-hover-ease);
+}
+
+.swap-icon--in {
+  transform: translate(-100%, 100%);
+  opacity: 0;
+}
+
+.hover-roll:hover,
+.hover-roll:focus-visible {
+  .roll-track {
+    transform: translateY(-50%);
+  }
+  .swap-icon--out {
+    transform: translate(100%, -100%);
+    opacity: 0;
+  }
+  .swap-icon--in {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+// Reduced motion: no sliding. The element fades gently, arrows just cross-fade.
+@media (prefers-reduced-motion: reduce) {
+  .hover-roll {
+    transition: opacity var(--button-hover-duration) ease;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.75;
+
+      .roll-track,
+      .swap-icon--out,
+      .swap-icon--in {
+        transform: none;
+      }
+    }
+  }
+
+  .roll-track {
+    transition: none;
+  }
+
+  .swap-icon {
+    transition: opacity 150ms ease;
+  }
+
+  .swap-icon--in {
+    transform: none;
+  }
+}
+
+//*************************
+// Grain texture (used by GrainBackground.vue and the fixed nav)
+//*************************
+
+// Grayscale, fully opaque noise tile. Raw turbulence is almost flat grey, so
+// feComponentTransfer stretches it to strong black/white speckles, otherwise
+// 6–10% opacity is invisible. Mid-grey speckles darken light backgrounds and
+// lighten dark ones, so no blend mode is needed.
+$grain-noise: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='6' intercept='-2.5'/%3E%3CfeFuncG type='linear' slope='6' intercept='-2.5'/%3E%3CfeFuncB type='linear' slope='6' intercept='-2.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
+
+// Put inside a box with overflow: hidden. Larger than its box so shifting it
+// never shows an edge. Only its transform changes (10x per second), so it never
+// repaints the content around it.
+.grain-layer {
+  position: absolute;
+  inset: -100px;
+  background-image: url($grain-noise);
+  background-size: var(--grain-size) var(--grain-size);
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+  will-change: transform;
+  // 10 positions per second, jumping (not sliding) between them
+  animation: grain-flicker 1s step-end infinite;
+}
+
+@keyframes grain-flicker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  10% {
+    transform: translate3d(-37px, 21px, 0);
+  }
+  20% {
+    transform: translate3d(54px, -63px, 0);
+  }
+  30% {
+    transform: translate3d(-81px, -12px, 0);
+  }
+  40% {
+    transform: translate3d(23px, 77px, 0);
+  }
+  50% {
+    transform: translate3d(-58px, 46px, 0);
+  }
+  60% {
+    transform: translate3d(71px, 8px, 0);
+  }
+  70% {
+    transform: translate3d(-14px, -84px, 0);
+  }
+  80% {
+    transform: translate3d(88px, 52px, 0);
+  }
+  90% {
+    transform: translate3d(-66px, -41px, 0);
+  }
+}
+
+// Reduced motion: keep the grain, stop the flicker
+@media (prefers-reduced-motion: reduce) {
+  .grain-layer {
+    animation: none;
+  }
+}
+
+//*************************
+// Line reveal ("lines slide up once")
+// Markup: components/common/RevealText.vue. Logic: composables/useLineReveal.ts
+// Timing: --reveal-duration, --reveal-stagger, --reveal-ease
+//*************************
+
+// Only for screen readers (the full text, read once)
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// The visible text. Hidden (but keeping its space: no layout shift) until it
+// has been split into lines, so it never flashes before the animation.
+.reveal-visual {
+  display: block;
+  visibility: hidden;
+
+  [data-reveal="ready"] &,
+  [data-reveal="done"] & {
+    visibility: visible;
+  }
+}
+
+// One mask per line, the line rises from below it
+.reveal-line-mask {
+  overflow: clip;
+}
+
+.reveal-line {
+  transform: translateY(100%);
+  opacity: 0;
+  transition:
+    transform var(--reveal-duration) var(--reveal-ease),
+    opacity var(--reveal-duration) var(--reveal-ease);
+  transition-delay: calc(var(--line-index, 0) * var(--reveal-stagger));
+
+  [data-reveal-played] & {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+// Reduced motion: no splitting, no movement, just a short fade
+@media (prefers-reduced-motion: reduce) {
+  .reveal-visual {
+    visibility: visible;
+    opacity: 0;
+    transition: opacity 300ms ease;
+
+    [data-reveal-played] &,
+    [data-reveal="done"] & {
+      opacity: 1;
+    }
+  }
+}

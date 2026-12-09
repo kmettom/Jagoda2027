@@ -27,6 +27,9 @@ import {articlesPage} from "./singletons/pages/articles";
 import {projectsPage} from "./singletons/pages/projects";
 import {welcome} from "./singletons/sections/welcome";
 import {inlineRichText} from "./objects/inlineRichText";
+import {projectImage} from './objects/project/projectImage'
+import {projectImagesBlock} from './objects/project/projectImagesBlock'
+import {projectTextBlock} from './objects/project/projectTextBlock'
 
 // Export an array of all the schema types.  This is used in the Sanity Studio configuration. https://www.sanity.io/docs/schema-types
 export const schemaTypes = [
@@ -62,4 +65,8 @@ export const schemaTypes = [
   articleImageSlider,
   articleContent,
   articleImageBlock,
+  // Project page
+  projectImage,
+  projectImagesBlock,
+  projectTextBlock,
 ]

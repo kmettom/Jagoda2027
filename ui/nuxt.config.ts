@@ -3,6 +3,11 @@ import glsl from "vite-plugin-glsl";
 
 export default defineNuxtConfig({
   runtimeConfig: {
+    // On-demand updates from Sanity (server/api/revalidate.post.ts).
+    // Set both on Vercel: NUXT_SANITY_WEBHOOK_SECRET (same as in the Sanity
+    // webhook) and NUXT_REVALIDATE_TOKEN (any long random string).
+    sanityWebhookSecret: "",
+    revalidateToken: process.env.NUXT_REVALIDATE_TOKEN || "",
     public: {
       // nothing here — keep the token private
     },
@@ -12,7 +17,12 @@ export default defineNuxtConfig({
     server: false,
   },
   devtools: { enabled: true },
-  routeRules: {},
+  css: ["~/assets/scss/global.scss"],
+  // Project pages are built once, then served as static pages until Sanity
+  // reports a change (Vercel ISR, no expiry). Has no effect in local dev.
+  routeRules: {
+    "/projects/**": { isr: true },
+  },
   modules: [
     "@nuxtjs/sanity",
     "@nuxt-modules/compression",
@@ -68,6 +78,10 @@ export default defineNuxtConfig({
   },
   nitro: {
     compressPublicAssets: true,
+    vercel: {
+      // Lets server/api/revalidate.post.ts ask Vercel to rebuild a page
+      config: { bypassToken: process.env.NUXT_REVALIDATE_TOKEN },
+    },
   },
   compatibilityDate: "2025-01-08",
 });

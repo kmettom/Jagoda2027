@@ -159,3 +159,36 @@ export const legalPageQuery = defineQuery(`
       content
     }
 `);
+
+//**********************
+// Project pages (/projects/[slug])
+//**********************
+const projectImageFields = `..., "lqip": asset->metadata.lqip`;
+
+export const projectQuery = defineQuery(`
+  *[_type == "project" && slug.current == $slug][0]{
+    _id,
+    title,
+    "slug": slug.current,
+    client,
+    services,
+    year,
+    context,
+    shortDescription,
+    website,
+    coverImage{ ${projectImageFields} },
+    sections[]{
+      ...,
+      _type == "projectImagesBlock" => { images[]{ ${projectImageFields} } }
+    },
+    seoTitle,
+    seoDescription,
+    "others": *[_type == "project" && slug.current != $slug] | order(orderRank){
+      title, "slug": slug.current, services, year, context
+    }
+  }
+`);
+
+export const projectSlugsQuery = defineQuery(
+  `*[_type == "project" && defined(slug.current)].slug.current`,
+);

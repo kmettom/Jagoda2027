@@ -1,37 +1,6 @@
-//*************************
-// Common
-//*************************
-:root {
-  --light-color: #f5f5f5;
-  --dark-color: #363535;
-}
-
-html {
-  -webkit-font-smoothing: antialiased;
-  vertical-align: baseline;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-tap-highlight-color: transparent;
-  text-rendering: optimizeLegibility;
-  scroll-behavior: smooth;
-  font-family: sans-serif;
-  //background-color: var(--dark-color);
-  //color: var(--light-color);
-  background-color: var(--light-color);
-  color: var(--dark-color);
-
-  //cursor: none;
-}
-
-//*************************
-//Normalization
-//*************************
-
-html {
-  * {
-    margin: 0;
-    padding: 0;
-  }
-}
+// Sass helpers only: breakpoints and mixins.
+// This file is added to the top of every component style, so it must not
+// output any CSS. Global styles and design tokens live in global.scss.
 
 //*************************
 // Media Queries
@@ -53,38 +22,9 @@ $w-xxs: 450px; // mobile resolution
   }
 }
 
-// Usage:
-// @include respond-width($w-m-s) {
-
 //*************************
-//typography
+// Font mixins
 //*************************
-
-@font-face {
-  font-family: "PP Formula Black";
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-  src: url("../../public/fonts/PPFormula-CondensedBlack.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: "PP Neue Montreal Book";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../../public/fonts/ppneuemontreal-book.otf") format("truetype");
-}
-
-@font-face {
-  font-family: "PP Neue Montreal Bold";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../../public/fonts/ppneuemontreal-bold.otf") format("truetype");
-}
-
-// ================================
 
 @mixin body-font {
   font-family: "PP Neue Montreal Book", serif;
@@ -101,94 +41,19 @@ $w-xxs: 450px; // mobile resolution
   font-weight: 900;
 }
 
-.body-l {
-  @include body-font;
-  font-size: 30px;
-  line-height: 120%;
-  @include respond-width($w-m-s) {
-    font-size: 22px;
-  }
-  @include respond-width($w-s) {
-    font-size: 18px;
-  }
-  @include respond-width($w-xs) {
-    font-size: 16px;
-  }
+@mixin ui-font {
+  font-family: var(--font-family-body);
+  font-weight: 400;
 }
 
-.body-m {
-  @include body-font;
-  font-size: 16px;
-  line-height: 137.5%;
+// Project pages: the 3-column grid every block sits on (Figma: 3 × 440px, 20px gaps).
+// One column on small screens.
+@mixin project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--scale-20);
 
   @include respond-width($w-s) {
-    font-size: 14px;
-    line-height: 17px;
+    grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.body-xs {
-  @include body-font;
-  font-size: 12px;
-  line-height: 20px;
-}
-
-.heading-1 {
-  @include header-font;
-  font-size: 190px;
-  line-height: 100%;
-  @include respond-width($w-m-s) {
-    font-size: 175px;
-  }
-  @include respond-width($w-s) {
-    font-size: 140px;
-  }
-  @include respond-width($w-xs) {
-    font-size: 110px;
-  }
-  @include respond-width($w-xxs) {
-    font-size: 90px;
-  }
-}
-
-.heading-2 {
-  @include header-font;
-  font-size: 140px;
-  line-height: 100%;
-  @include respond-width($w-m-s) {
-    font-size: 145px;
-  }
-  @include respond-width($w-s) {
-    font-size: 120px;
-  }
-  @include respond-width($w-xs) {
-    font-size: 90px;
-  }
-  @include respond-width($w-xxs) {
-    font-size: 70px;
-  }
-}
-
-//*************************
-// animations
-//*************************
-
-.show-on-scroll {
-  //* {
-  //transition: ease opacity 0.5s;
-  //opacity: 0;
-  //}
-  //&.active {
-  //* {
-  //opacity: 1;
-  //}
-  //}
-}
-
-//*************************
-//layout
-//*************************
-
-.text-align-right {
-  text-align: right;
 }

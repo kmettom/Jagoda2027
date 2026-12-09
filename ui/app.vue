@@ -3,7 +3,11 @@
     :welcome-init="welcomeInit"
     @welcome-complete="welcomeFinished()"
   />
-  <CommonNavigation />
+  <!-- Fixed UI (e.g. the homepage nav) is teleported here: outside the smooth-scroll
+       wrapper, so position: fixed works, and early in the page for keyboard order -->
+  <div id="fixed-ui" />
+  <!-- Hidden for now (Tomas, 2026-12-04): menu navigation -->
+  <!-- <CommonNavigation /> -->
   <NuxtLayout
     :name="layout"
     :canvas3options="Canvas3OptionsComputed"
@@ -24,8 +28,9 @@
         },
       }"
     />
-    <SectionContact />
-    <Footer />
+    <!-- Hidden for now (Tomas, 2026-12-04): "Get in touch" section and footer -->
+    <!-- <SectionContact /> -->
+    <!-- <Footer /> -->
   </NuxtLayout>
 
   <!--  TODO: Cursor implement -->
@@ -48,8 +53,8 @@ import WelcomeScreen from "~/components/common/WelcomeScreen.vue";
 import { waitOutDone } from "~/composables/useOutPromise";
 import { pageTransition } from "~/utils/animations/pageTransition";
 // import { useAnimationAssets } from "~/stores/animationAssets";
-import SectionContact from "~/pages/index/SectionContact.vue";
-import Footer from "~/components/common/Footer.vue";
+// import SectionContact from "~/pages/index/SectionContact.vue";
+// import Footer from "~/components/common/Footer.vue";
 // import Cursor from "~/components/common/Cursor.vue";
 
 useSeoMeta({
